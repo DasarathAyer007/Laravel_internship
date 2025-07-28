@@ -10,7 +10,7 @@
 
 <div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
   
-    <a href="javascript:history.back()" class="absolute top-4 left-4 flex items-center text-blue-600 hover:text-blue-800">
+    <a href="javascript:history.back()" class="absolute  top-4 left-4 flex items-center text-blue-600 hover:text-blue-800">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
