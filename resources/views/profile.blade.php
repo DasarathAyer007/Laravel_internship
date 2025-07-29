@@ -1,11 +1,12 @@
 @extends('app')
 
-@section('title',$username)
+@section('title',$user)
 
 
 @section('content')
 
-    <h1>profile page {{$username}}</h1>
+    <h1>profile page {{$user}}</h1>
+    <h1>Id {{$id}}</h1>
 @stop
 
 

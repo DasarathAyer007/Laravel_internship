@@ -9,8 +9,8 @@ class UserController extends Controller
 {
   
     function show_dashboard($username){
-
-        return view('profile',["username"=>$username]);
+        $id=39749;
+        return view('profile',["user"=>$username,'id'=>$id]);
     }
 
     function signUp(Request $request){
