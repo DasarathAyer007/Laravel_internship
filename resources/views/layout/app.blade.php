@@ -13,7 +13,7 @@
 </head>
 <body>
  @if (! View::hasSection('navbar'))
-    @include("navbar")
+    @include("layout.navbar")
 @endif
     
     @yield('content')

@@ -32,6 +32,40 @@ Route::get('/',[SiteController::class,'show_home']);
 Route::get('/profile/{user}',[UserController::class,'show_dashboard']);
 
 
+// Route::get('/adminn', function () {
+
+//     return view('admin.index');
+// });
+// Route::get('/adminn/dashboard', function () {
+
+//     return view('admin.dashboard');
+// });
+
+// Route::get('/adminn/tables', function () {
+
+//     return view('admin.tables');
+// });
+
+
+
+Route::prefix('/adminn')->group(function(){
+        Route::get('/', function () {
+
+            return view('admin.index');
+        });
+
+        Route::get('/dashboard', function () {
+
+            return view('admin.dashboard');
+        });
+
+        Route::get('/tables', function () {
+
+            return view('admin.tables');
+        });
+
+});
+
 
 Route::view('/signup','signup');
 Route::post('/signup-form',[UserController::class ,'signup']);
