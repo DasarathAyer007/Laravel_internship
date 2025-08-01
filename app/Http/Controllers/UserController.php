@@ -42,6 +42,8 @@ class UserController extends Controller
 
     function logout(){
         Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect('/');
     }
     // function signUp(Request $request){

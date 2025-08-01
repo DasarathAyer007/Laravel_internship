@@ -1,36 +1,20 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\SiteController;
 
-
-
-
-Route::get('/home',[SiteController::class,'show_home']);
-
-
-
-Route::redirect('/','/home');
-
-// Route::get('/home/profile/{user}',function($user){
-//     return redirect()->route('profile',['user'=>$user]);
-// });
-
-
-// Route::view('/signup','signup');
-// Route::post('/signup-form',[UserController::class ,'signup']);
-
-Route::middleware('auth')->group(function(){
-    Route::get('/profile',[UserController::class,'show_dashboard'])->name('profile');
+Route::get('/', function () {
+    return view('home');
 });
-Route::view('/register', 'register')->name('register.form');
-Route::post('/register-form', [UserController::class, 'register'])->name('register.submit');
 
-// Login routes
-Route::view('/login', 'login')->name('login');
-Route::post('/login-form', [UserController::class, 'login'])->name('login.submit');
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-
-Route::get('/logout', [UserController::class, 'logout']);
+require __DIR__.'/auth.php';
