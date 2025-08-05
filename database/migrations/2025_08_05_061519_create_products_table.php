@@ -15,11 +15,12 @@ return new class extends Migration
             $table->id();
             $table->String('name',20);
             $table->Integer('price');
-            $table->String('image_path',100);
+            $table->Integer('quantity');
+            $table->foreignId('catogery_id');
             $table->timestamps();
         });
     }
-
+    
     /**
      * Reverse the migrations.
      */

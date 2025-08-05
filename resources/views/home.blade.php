@@ -29,7 +29,7 @@
                     <td class="p-2 border">Rs. {{ $product->price }}</td>
                     <td class="p-2 border">
                         @if($product->image_path)
-                            <img src="{{ asset('storage/'.$product->image_path) }}" class="h-16 w-16 object-cover" alt="Product Image">
+                            <img src="{{ asset('storage/'.$product->image_path->url) }}" class="h-16 w-16 object-cover" alt="Product Image">
                         @else
                             <span class="text-gray-400">{{ asset('storage/'.$product->image_path) }}</span>
                         @endif

@@ -17,7 +17,7 @@
                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
             @enderror
         </div>
-{{-- 
+
         <div class="mb-4">
             <label class="block text-gray-700">Category</label>
             <select name="catogery_id" class="w-full mt-1 px-4 py-2 border rounded">
@@ -31,11 +31,19 @@
             @error('catogery_id')
                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
             @enderror
-        </div> --}}
+        </div>
 
         <div class="mb-4">
             <label class="block text-gray-700">Price</label>
             <input type="number" name="price" value="{{ old('price') }}"
+                class="w-full mt-1 px-4 py-2 border rounded focus:outline-none focus:ring focus:border-blue-300">
+            @error('price')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+            @enderror
+        </div>
+        <div class="mb-4">
+            <label class="block text-gray-700">quantity</label>
+            <input type="number" name="quantity" value="{{ old('quantity') }}"
                 class="w-full mt-1 px-4 py-2 border rounded focus:outline-none focus:ring focus:border-blue-300">
             @error('price')
                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>

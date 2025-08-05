@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Category;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 
@@ -22,7 +23,8 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('create');
+        
+        return view('create',['categories'=>Category::all()]);
     }
 
     /**
@@ -33,14 +35,21 @@ class ProductController extends Controller
         $request->validate([
             'name'=>'required|max:20',
             'price'=>'required',
-            'image'=>'required|image|max:5000'
+            'image'=>'required|image|max:5000',
+            'catogery_id'=>'required',
+            'quantity'=>'required'
     ]);
 
         $image_path=$request->file('image')->store('uploads','public');
-        Product::create([
+        $product=Product::create([
             'name'=>$request->input('name'),
             'price'=>$request->input('price'),
-            'image_path'=>$image_path
+            'catogery_id'=>$request->input('catogery_id'),
+            'quantity'=>$request->input('quantity'),
+    ]);
+
+        $product->image_path()->create([
+        'url' => $image_path
     ]);
 
         return redirect()->route('product.index');

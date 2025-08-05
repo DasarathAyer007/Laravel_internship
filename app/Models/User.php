@@ -22,6 +22,15 @@ class User extends Authenticatable
         'email',
         'password',
     ];
+        
+    public function orders(){
+        return $this->belongsToMany('App\Models\Product','orders');
+    }
+
+    public function image_path()
+    {
+        return $this->morphOne('App\Models\Image', 'imagable');
+    }
 
     /**
      * The attributes that should be hidden for serialization.
