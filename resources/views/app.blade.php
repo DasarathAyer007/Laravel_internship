@@ -12,9 +12,6 @@
     @vite('resources/css/app.css')
 </head>
 <body>
- @if (! View::hasSection('navbar'))
-    @include("navbar")
-@endif
     
     @yield('content')
 
