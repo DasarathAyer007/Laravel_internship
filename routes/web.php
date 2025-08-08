@@ -7,16 +7,12 @@ use App\Http\Controllers\SiteController;
 
 
 
-Route::get('/home',[SiteController::class,'show_home']);
+Route::get('/',[SiteController::class,'show_home']);
 
-Route::get('/profile/{user}',[UserController::class,'show_dashboard'])->name('profile');
+Route::get('/login',[UserController::class,'loginform']);
+Route::post('/login',[UserController::class,'login']);
 
-Route::redirect('/','/home');
+Route::get('/signup',[UserController::class,'signupform']);
+Route::post('/signup',[UserController::class,'signup']);
 
-Route::get('/home/profile/{user}',function($user){
-    return redirect()->route('profile',['user'=>$user]);
-});
-
-
-Route::view('/signup','signup');
-Route::post('/signup-form',[UserController::class ,'signup']);
+Route::get('/logout',[UserController::class,'logout']);

@@ -1,122 +1,50 @@
-@extends("app")
-
-@section('title',"Signup")
-
-@section('navbar')
-{{-- no navbar --}}
-@endsection
+@extends('app')
 
 @section('content')
-
 <div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-  
-    <a href="javascript:history.back()" class="absolute top-4 left-4 flex items-center text-blue-600 hover:text-blue-800">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-        Back
-    </a>
+    <form action="{{url('/signup') }}" method="POST" class="bg-white p-8 rounded-lg shadow w-full max-w-md space-y-5">
+        @csrf
 
-    <section class="w-full max-w-lg bg-white shadow-lg rounded-2xl p-8 border border-gray-200">
-        <h2 class="text-2xl font-semibold text-center text-gray-800 mb-6">Sign Up</h2>
+        <h2 class="text-2xl font-semibold text-center text-gray-800">Create an Account</h2>
 
-        <form action="/signup-form" method="POST" class="space-y-6">
-            @csrf
+        <!-- Name -->
+        <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+            <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Enter your full name"
+                class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <x-error-msg field="name" />
+        </div>
 
-            <!-- First & Last Name -->
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="flex flex-col w-full">
-                    <label class="text-sm text-gray-700 mb-1" for="first_name">First Name</label>
-                    <input 
-                        type="text" 
-                        name="first_name" 
-                        id="first_name"
-                        value="{{ old('first_name') }}"
-                        placeholder="Enter first name"
-                        class="px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 {{ $errors->first('first_name') ? 'border-red-500 text-red-600' : 'border-gray-300' }}"
-                    >
-                    <x-error-msg field='first_name'/>
-                </div>
+        <!-- Email -->
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="example@mail.com"
+                class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <x-error-msg field="email" />
+        </div>
 
-                <div class="flex flex-col w-1/3">
-                    <label class="text-sm text-gray-700 mb-1" for="last_name">Last Name</label>
-                    <input 
-                        type="text" 
-                        name="last_name" 
-                        id="last_name"
-                        value="{{ old('last_name') }}"
-                        placeholder="Enter last name"
-                        class="px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 {{ $errors->first('last_name') ? 'border-red-500 text-red-600' : 'border-gray-300' }}"
-                    >
-                    <x-error-msg field='last_name'/>
-                </div>
-            </div>
+        <!-- Password -->
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input type="password" name="password" id="password" placeholder="Enter password"
+                class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <x-error-msg field="password" />
+        </div>
 
-            <!-- Username -->
-            <div class="flex flex-col">
-                <label class="text-sm text-gray-700 mb-1" for="username">Username</label>
-                <input 
-                    type="text" 
-                    name="username" 
-                    id="username"
-                    value="{{ old('username') }}"
-                    placeholder="Choose a username"
-                    class="px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 {{ $errors->first('username') ? 'border-red-500 text-red-600' : 'border-gray-300' }}"
-                >
-                <x-error-msg field='username'/>
-            </div>
+        <!-- Confirm Password -->
+        <div>
+            <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+            <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Re-enter password"
+                class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
 
-            <!-- Email -->
-            <div class="flex flex-col">
-                <label class="text-sm text-gray-700 mb-1" for="email">Email</label>
-                <input 
-                    type="text" 
-                    name="email" 
-                    id="email"
-                    value="{{ old('email') }}"
-                    placeholder="example@mail.com"
-                    class="px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 {{ $errors->first('email') ? 'border-red-500 text-red-600' : 'border-gray-300' }}"
-                >
-                <x-error-msg field='email'/>
-            </div>
-
-            <!-- Password -->
-            <div class="flex flex-col">
-                <label class="text-sm text-gray-700 mb-1" for="password">Password</label>
-                <input 
-                    type="password" 
-                    name="password" 
-                    id="password"
-                    placeholder="Enter password"
-                    class="px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 {{ $errors->first('password') ? 'border-red-500 text-red-600' : 'border-gray-300' }}"
-                >
-                <x-error-msg field='password'/>
-            </div>
-
-            <!-- Confirm Password -->
-            <div class="flex flex-col">
-                <label class="text-sm text-gray-700 mb-1" for="password_confirmation">Confirm Password</label>
-                <input 
-                    type="password" 
-                    name="password_confirmation" 
-                    id="password_confirmation"
-                    placeholder="Re-type your password"
-                    class="px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 {{ $errors->first('password_confirmation') ? 'border-red-500 text-red-600' : 'border-gray-300' }}"
-                >
-                <x-error-msg field='password_confirmation'/>
-            </div>
-
-            <!-- Submit -->
-            <div class="flex justify-center">
-                <input 
-                    type="submit" 
-                    value="Submit" 
-                    class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-2 rounded-md shadow-sm transition duration-150 ease-in-out"
-                >
-            </div>
-        </form>
-    </section>
+        <!-- Submit -->
+        <div>
+            <button type="submit"
+                class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition font-semibold">
+                Register
+            </button>
+        </div>
+    </form>
 </div>
-
-
 @stop

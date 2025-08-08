@@ -16,9 +16,10 @@ class WelcomeEmail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public $user;
+    public function __construct($user)
     {
-        //
+        $this->user=$user;
     }
 
     /**
@@ -37,7 +38,13 @@ class WelcomeEmail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.name',
+            view: 'mail.welcome',
+            with: [
+                    'user' => [
+                        'name' => $this->user->name,
+                        'email' => $this->user->email
+                    ]
+                ],
         );
     }
 
