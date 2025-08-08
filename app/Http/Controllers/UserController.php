@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use App\Rules\EmailValidate;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\WelcomeEmail;
 class UserController extends Controller
 {
   
@@ -37,11 +39,22 @@ class UserController extends Controller
         $info['password']=$request->input('password');
         $info['password_confirmord']=$request->input('password_confirmord');
         
-
+        
 
         return view('signupinfo',["info"=>$info]);
 
+
+        $to="dasarathayer4@gmail.com";
+        $msg="kdjfkdjk";
+        $subject="welcome mail";
+
+        Mail::to($to)->send(new WelcomeEmail($data));
+
         
     }
+    function emailSend(){
+        
+    }
+
 
 }
