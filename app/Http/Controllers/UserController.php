@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\WelcomeEmail;
+use App\Jobs\SendWelcomeMail;
 
 class UserController extends Controller
 {
@@ -24,12 +25,12 @@ class UserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => $request->password,
-            'role'=>'customer'
         ]);
 
         Auth::login($user);
 
-        Mail::to($user)->queue(new WelcomeEmail($user));
+        // Mail::to($user)->queue(new WelcomeEmail($user));
+        SendWelcomeMail::dispatch($user); 
 
         return redirect('/');
     }

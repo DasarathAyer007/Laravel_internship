@@ -4,17 +4,23 @@ namespace App\Jobs;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\WelcomeEmail;
 
 class SendWelcomeMail implements ShouldQueue
 {
-    use Queueable;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     /**
      * Create a new job instance.
      */
-    public function __construct()
+    public $user;
+    public function __construct(\App\Models\User $user)
     {
-        //
+        $this->user=$user;
     }
 
     /**
@@ -22,6 +28,6 @@ class SendWelcomeMail implements ShouldQueue
      */
     public function handle(): void
     {
-        //
+        Mail::to($this->user->email)->queue(new WelcomeEmail($this->user));
     }
 }
